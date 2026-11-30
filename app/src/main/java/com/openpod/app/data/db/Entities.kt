@@ -76,7 +76,10 @@ data class EpisodeEntity(
     val completed: Boolean = false,
     val archived: Boolean = false,
     @ColumnInfo(defaultValue = "0")
-    val favorite: Boolean = false
+    val favorite: Boolean = false,
+    /** Wall-clock time this episode last started playing. 0 = never, or played before 1.65. */
+    @ColumnInfo(defaultValue = "0")
+    val lastPlayedAt: Long = 0L
 ) {
     companion object {
         const val STATUS_NONE = "none"

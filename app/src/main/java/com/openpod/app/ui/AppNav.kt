@@ -162,6 +162,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -698,6 +699,7 @@ private fun PodcastScreen(
         return
     }
     val visibleEpisodes = EpisodeTitleFilter.filter(episodes, episodeQuery)
+    val lastPlayedId = EpisodeProgress.lastPlayedId(episodes, player.episodeId, settings.lastEpisodeId)
     val selectedEpisodes = visibleEpisodes.filter { it.id in selected }
     Scaffold(
         topBar = {
@@ -834,6 +836,7 @@ private fun PodcastScreen(
             items(visibleEpisodes, key = { it.id }) { episode ->
                 EpisodeRow(
                     episode = episode,
+                    isLastPlayed = episode.id == lastPlayedId,
                     selecting = selecting,
                     checked = episode.id in selected,
                     progress = progressMap[episode.id],
@@ -1006,8 +1009,9 @@ private fun PodcastSettingsScreen(vm: AppViewModel, podcastId: Long, onBack: () 
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun EpisodeRow(
+internal fun EpisodeRow(
     episode: EpisodeEntity,
+    isLastPlayed: Boolean = false,
     selecting: Boolean,
     checked: Boolean,
     progress: DownloadProgress?,
@@ -1036,9 +1040,12 @@ private fun EpisodeRow(
     } else {
         Color.Unspecified
     }
+    val rowProgress = EpisodeProgress.compute(durationMs, positionMs, completed)
+    val startedLabel = EpisodeProgress.startedLabel(rowProgress)
     Column(
         Modifier
             .fillMaxWidth()
+            .lastPlayedHighlight(isLastPlayed)
             .combinedClickable(onClick = { if (selecting) onToggle() else onOpen() }, onLongClick = onLongPress)
             .padding(12.dp)
     ) {
@@ -1048,6 +1055,7 @@ private fun EpisodeRow(
                 Spacer(Modifier.width(8.dp))
             }
             Column(Modifier.weight(1f)) {
+                if (isLastPlayed) LastPlayedLabel()
                 Row(verticalAlignment = Alignment.Top) {
                     Text(
                         episode.title,
@@ -1062,7 +1070,12 @@ private fun EpisodeRow(
                     EpisodeRowChrome.metaParts(
                         dateLabel = formatDate(episode.pubDate),
                         episodeNumber = episode.episodeNumber,
-                        playbackLabel = EpisodeRowChrome.playbackLabel(durationMs, positionMs, completed),
+                        playbackLabel = when (rowProgress.state) {
+                            EpisodeProgress.State.STARTED -> null
+                            EpisodeProgress.State.FINISHED -> EpisodeProgress.PLAYED_LABEL
+                            EpisodeProgress.State.UNTOUCHED ->
+                                EpisodeRowChrome.playbackLabel(durationMs, positionMs, completed)
+                        },
                         downloadLabel = downloadStatusLabel(episode, progress),
                         queued = queued,
                         archived = episode.archived
@@ -1070,6 +1083,15 @@ private fun EpisodeRow(
                     color = listingColor,
                     style = MaterialTheme.typography.bodySmall
                 )
+                if (startedLabel != null) {
+                    Text(
+                        startedLabel,
+                        Modifier.padding(top = 4.dp),
+                        color = episodeProgressColor(isLastPlayed),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
             if (!selecting) {
                 IconButton(
@@ -1088,12 +1110,12 @@ private fun EpisodeRow(
                         }
                     }
                 }
-                IconButton(onPlay) {
-                    Icon(
-                        if (isCurrent && player.playing) Icons.Default.Pause else Icons.Default.PlayArrow,
-                        if (isCurrent && player.playing) "Pause" else "Play"
-                    )
-                }
+                EpisodePlayRingButton(
+                    progress = rowProgress,
+                    isLastPlayed = isLastPlayed,
+                    playing = isCurrent && player.playing,
+                    onPlay = onPlay
+                )
                 EpisodeOverflowMenu(
                     archived = episode.archived,
                     favorite = episode.favorite,
