@@ -413,6 +413,7 @@ class PodRepository(context: Context) {
 
     suspend fun setLastEpisode(episodeId: Long) {
         updateSettings { it.copy(lastEpisodeId = episodeId) }
+        if (episodeId > 0L) db.episodes().markPlayed(episodeId, System.currentTimeMillis())
     }
 
     /**

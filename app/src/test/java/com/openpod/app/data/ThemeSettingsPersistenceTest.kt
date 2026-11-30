@@ -87,7 +87,7 @@ class ThemeSettingsPersistenceTest {
         sqlite.close()
 
         db = Room.databaseBuilder(context, AppDatabase::class.java, DB_NAME)
-            .addMigrations(AppDatabase.MIGRATION_13_14)
+            .addMigrations(AppDatabase.MIGRATION_13_14, AppDatabase.MIGRATION_14_15)
             .allowMainThreadQueries()
             .build()
         val settings = db.settings().get()!!
@@ -95,6 +95,46 @@ class ThemeSettingsPersistenceTest {
         assertEquals(SettingsEntity.BACKGROUND_SOFT, settings.darkBackground)
         assertEquals(SettingsEntity.ACCENT_TEAL, settings.accent)
         assertEquals(SettingsEntity.LAYOUT_GRID, settings.libraryLayout)
+    }
+
+    @Test
+    fun migration14To15KeepsPositionsAndAddsLastPlayedAt() = runBlocking(Dispatchers.IO) {
+        val file = context.getDatabasePath(DB_NAME)
+        file.parentFile?.mkdirs()
+        val sqlite = SQLiteDatabase.openOrCreateDatabase(file, null)
+        createV13Schema(sqlite)
+        sqlite.execSQL(
+            """
+            INSERT INTO podcasts (id, title, feedUrl, siteUrl, author, description, imageUrl,
+                autoDownload, autoDelete, folderName, skipIntroSec, skipOutroSec, autoArchive, libraryOrder)
+            VALUES (1, 'The Rest Is History', 'https://example.com/trih.xml', '', 'Goalhanger', '', '',
+                0, 0, '', 0, 0, 0, -1)
+            """.trimIndent()
+        )
+        sqlite.execSQL(
+            """
+            INSERT INTO episodes (id, podcastId, guid, title, description, audioUrl, permalink, mimeType,
+                pubDate, durationMs, imageUrl, transcriptUrl, transcriptType, chaptersUrl, localUri,
+                fileName, downloadStatus, positionMs, completed, archived, favorite)
+            VALUES (7, 1, 'trih-610', 'The Titanic: Iceberg, Right Ahead! (Part 2)', '', 'https://example.com/610.mp3',
+                '', 'audio/mpeg', 0, 4440000, '', '', '', '', '', '', 'none', 2308800, 0, 0, 1)
+            """.trimIndent()
+        )
+        sqlite.version = 13
+        sqlite.close()
+
+        db = Room.databaseBuilder(context, AppDatabase::class.java, DB_NAME)
+            .addMigrations(AppDatabase.MIGRATION_13_14, AppDatabase.MIGRATION_14_15)
+            .allowMainThreadQueries()
+            .build()
+        val migrated = db.episodes().byId(7)!!
+        assertEquals(2_308_800L, migrated.positionMs)
+        assertEquals(4_440_000L, migrated.durationMs)
+        assertEquals(true, migrated.favorite)
+        assertEquals(0L, migrated.lastPlayedAt)
+        db.episodes().markPlayed(7, 1_764_500_000_000L)
+        assertEquals(1_764_500_000_000L, db.episodes().byId(7)!!.lastPlayedAt)
+        assertEquals(2_308_800L, db.episodes().byId(7)!!.positionMs)
     }
 
     private fun open(): AppDatabase {

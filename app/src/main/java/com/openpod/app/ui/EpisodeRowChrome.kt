@@ -61,7 +61,7 @@ object EpisodeRowChrome {
     fun metaParts(
         dateLabel: String,
         episodeNumber: Int?,
-        playbackLabel: String,
+        playbackLabel: String?,
         downloadLabel: String?,
         queued: Boolean,
         archived: Boolean

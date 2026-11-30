@@ -2,14 +2,14 @@
 
 Android podcast app. Pick a folder, set a filename pattern like `{podcast} - {episode}`, and OpenPod downloads/organizes episodes there.
 
-**Current version:** 1.64  
-**Download:** [OpenPod 1.64 APK](https://github.com/clint-maples/OpenPod/releases/download/1.64/OpenPod-1.64.apk)
+**Current version:** 1.65  
+**Download:** [OpenPod 1.65 APK](https://github.com/clint-maples/OpenPod/releases/download/1.65/OpenPod-1.65.apk)
 
 **Previous**
 
+- [1.64](https://github.com/clint-maples/OpenPod/releases/download/1.64/OpenPod-1.64.apk)
 - [1.63](https://github.com/clint-maples/OpenPod/releases/download/1.63/OpenPod-1.63.apk)
 - [1.62](https://github.com/clint-maples/OpenPod/releases/download/1.62/OpenPod-1.62.apk)
-- [1.61](https://github.com/clint-maples/OpenPod/releases/download/1.61/OpenPod-1.61.apk)
 
 <!-- Maintainer: when shipping a new version, keep Current plus the previous three APK links only. -->
 
@@ -76,6 +76,13 @@ Built for Clint Maples.
 
 One field on Discover: type a show name and press **Search** on the keyboard, or paste an RSS / podcast URL and press Search to add it. The **x** at the end of the field clears the text. With the field empty, Discover shows **Top Podcasts** for the US. A filter under the heading opens All and the genre charts. Add uses the same iTunes lookup as search.
 
+
+## 1.65
+The podcast episode list now shows listening progress at a glance. A started episode gets a progress ring around its Play button, filled to how far you got, plus a line under the title such as "52% · 36 min left". The episode you played most recently in that podcast is marked with a LAST PLAYED label with a clock icon, a light accent tint, an accent edge on the left, and an accent-colored ring and label; other started episodes use the grey secondary tone. Finished episodes show a check inside a full muted ring and "✓ Played". Untouched episodes keep the plain Play button. Colors follow the selected theme and accent, in dark and light.
+
+Progress comes from the saved per-episode position. A Room migration (14 to 15) adds a per-episode last-played time without touching existing data; until you play something after updating, the app-wide last episode is used for the LAST PLAYED mark. The three-dot menu (Play next, Add to up next, Share, Archive/Unarchive) is unchanged.
+
+Release-signed with the shared OpenPod keystore.
 
 ## 1.64
 Fixes a crash on Discover search when Apple returned the same feed URL twice (for example a search for Planet Money). Search results are de-duplicated by feed URL, keeping the first match. List keys for search results, Top Podcasts, Up Next, and playlist episodes now include the row index, so a duplicate can no longer crash the screen. No other feature changes.
