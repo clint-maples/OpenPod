@@ -128,7 +128,7 @@ class EpisodeDownloadWorker(
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification)
                 .setContentTitle("Downloading episode")
-                .setContentText("OpenPod is saving an episode")
+                .setContentText("Open Podcast Player is saving an episode")
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)

@@ -66,7 +66,7 @@ object Opml {
             |<?xml version="1.0" encoding="UTF-8"?>
             |<opml version="2.0" xmlns:openpod="$OPENPOD_NS">
             |  <head>
-            |    <title>OpenPod subscriptions</title>
+            |    <title>Open Podcast Player subscriptions</title>
             |    <dateCreated>$created</dateCreated>
             |  </head>
             |  <body>

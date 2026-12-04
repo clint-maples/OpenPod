@@ -1,15 +1,15 @@
-# OpenPod
+# Open Podcast Player
 
-Android podcast app. Pick a folder, set a filename pattern like `{podcast} - {episode}`, and OpenPod downloads/organizes episodes there.
+Android podcast app. Pick a folder, set a filename pattern like `{podcast} - {episode}`, and Open Podcast Player downloads/organizes episodes there.
 
-**Current version:** 1.65  
-**Download:** [OpenPod 1.65 APK](https://github.com/clint-maples/OpenPod/releases/download/1.65/OpenPod-1.65.apk)
+**Current version:** 1.66  
+**Download:** [Open Podcast Player 1.66 APK](https://github.com/clintmaples/OpenPod/releases/download/1.66/OpenPodcastPlayer-1.66.apk)
 
 **Previous**
 
-- [1.64](https://github.com/clint-maples/OpenPod/releases/download/1.64/OpenPod-1.64.apk)
-- [1.63](https://github.com/clint-maples/OpenPod/releases/download/1.63/OpenPod-1.63.apk)
-- [1.62](https://github.com/clint-maples/OpenPod/releases/download/1.62/OpenPod-1.62.apk)
+- [1.65](https://github.com/clintmaples/OpenPod/releases/download/1.65/OpenPod-1.65.apk)
+- [1.64](https://github.com/clintmaples/OpenPod/releases/download/1.64/OpenPod-1.64.apk)
+- [1.63](https://github.com/clintmaples/OpenPod/releases/download/1.63/OpenPod-1.63.apk)
 
 <!-- Maintainer: when shipping a new version, keep Current plus the previous three APK links only. -->
 
@@ -76,6 +76,11 @@ Built for Clint Maples.
 
 One field on Discover: type a show name and press **Search** on the keyboard, or paste an RSS / podcast URL and press Search to add it. The **x** at the end of the field clears the text. With the field empty, Discover shows **Top Podcasts** for the US. A filter under the heading opens All and the genre charts. Add uses the same iTunes lookup as search.
 
+
+## 1.66
+The user-facing name is now Open Podcast Player. The launcher label, Settings about title and version summary, the empty Up Next message, the download notification, the subscription export filename, and the OPML document title all use the new name. The application id stays `com.openpod.app`, so this installs as an update over 1.65.
+
+Release-signed with the shared OpenPod keystore.
 
 ## 1.65
 The podcast episode list now shows listening progress at a glance. A started episode gets a progress ring around its Play button, filled to how far you got, plus a line under the title such as "52% · 36 min left". The episode you played most recently in that podcast is marked with a LAST PLAYED label with a clock icon, a light accent tint, an accent edge on the left, and an accent-colored ring and label; other started episodes use the grey secondary tone. Finished episodes show a check inside a full muted ring and "✓ Played". Untouched episodes keep the plain Play button. Colors follow the selected theme and accent, in dark and light.

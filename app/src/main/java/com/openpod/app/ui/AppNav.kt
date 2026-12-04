@@ -1321,7 +1321,7 @@ private fun PlayerScreen(
     ) { padding ->
         if (player.episodeId == 0L) {
             Text(
-                "Nothing playing yet. Pick an episode from your library, and OpenPod will remember it here.",
+                "Nothing playing yet. Pick an episode from your library, and Open Podcast Player will remember it here.",
                 Modifier.padding(padding).padding(24.dp)
             )
             return@Scaffold
