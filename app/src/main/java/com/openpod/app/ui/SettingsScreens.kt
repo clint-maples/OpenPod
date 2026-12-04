@@ -247,7 +247,7 @@ fun DataSettingsRoute(vm: AppViewModel, onBack: () -> Unit) {
         if (uri != null) pendingImport = uri
     }
     DataSettingsScreen(
-        onExport = { exportSubscriptions.launch("OpenPod-subscriptions.opml") },
+        onExport = { exportSubscriptions.launch("Open Podcast Player-subscriptions.opml") },
         onImport = {
             importSubscriptions.launch(
                 arrayOf("text/xml", "text/x-opml", "application/xml", "application/octet-stream", "*/*")

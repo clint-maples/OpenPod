@@ -70,7 +70,7 @@ object SettingsCopy {
     const val RESCAN_DOWNLOADS = "Rescan downloads"
     const val RESCAN_SUBTITLE = "Match files already saved"
 
-    const val OPEN_POD = "OpenPod"
+    const val OPEN_POD = "Open Podcast Player"
 
     fun isSkipPreset(seconds: Int): Boolean = seconds in SKIP_PRESETS
 
@@ -117,7 +117,7 @@ object SettingsCopy {
 
     fun dataSummary(): String = "Export, import, rescan"
 
-    fun aboutSummary(versionName: String): String = "OpenPod $versionName"
+    fun aboutSummary(versionName: String): String = "Open Podcast Player $versionName"
 
     fun formatClock(hour: Int, minute: Int): String {
         val h = hour.coerceIn(0, 23)

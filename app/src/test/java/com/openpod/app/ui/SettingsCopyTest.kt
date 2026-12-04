@@ -57,7 +57,7 @@ class SettingsCopyTest {
             )
         )
         assertEquals("Export, import, rescan", SettingsCopy.dataSummary())
-        assertEquals("OpenPod 1.59", SettingsCopy.aboutSummary("1.59"))
+        assertEquals("Open Podcast Player 1.59", SettingsCopy.aboutSummary("1.59"))
     }
 
     @Test

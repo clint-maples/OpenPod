@@ -47,7 +47,7 @@ class SettingsHubUiTest {
                     notificationsSummary = "On",
                     appearanceSummary = "List layout",
                     dataSummary = "Export, import, rescan",
-                    aboutSummary = "OpenPod 1.59",
+                    aboutSummary = "Open Podcast Player 1.59",
                     onOpen = {}
                 )
             }
@@ -62,7 +62,7 @@ class SettingsHubUiTest {
         rule.onNodeWithText("Appearance").assertIsDisplayed()
         rule.onNodeWithText("Data").assertIsDisplayed()
         rule.onNodeWithText("About").assertIsDisplayed()
-        rule.onNodeWithText("OpenPod 1.59").assertIsDisplayed()
+        rule.onNodeWithText("Open Podcast Player 1.59").assertIsDisplayed()
         capture("settings-hub.png")
     }
 
@@ -216,7 +216,7 @@ class SettingsHubUiTest {
             }
         }
         rule.waitForIdle()
-        rule.onNodeWithText("OpenPod").assertIsDisplayed()
+        rule.onNodeWithText("Open Podcast Player").assertIsDisplayed()
         rule.onNodeWithText("1.59").assertIsDisplayed()
         rule.onNodeWithText("Build 60").assertIsDisplayed()
         capture("settings-about.png")
